@@ -1,159 +1,434 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Michael Adiyia - Personal Information</title>
-  <link rel="stylesheet" type="text/css" href="style.css">
-  <script src="script.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Adiyia | Machine Learning, Security & Applied AI</title>
+  <meta name="description" content="Michael Adiyia: M.Sc. Computer Science graduate building ML systems and security tools: retrieval, federated learning, intrusion detection and explainable models. Reserve Signals Officer, Canadian Armed Forces. Based in Mississauga, Ontario.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f2f5f8;
+      --surface: #ffffff;
+      --ink: #112240;
+      --muted: #52627a;
+      --line: #d5dde7;
+      --accent: #0d6b78;
+      --accent-ink: #ffffff;
+      --signal: #c26a12;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #0e1726;
+        --surface: #15213a;
+        --ink: #e7edf6;
+        --muted: #9fb0c7;
+        --line: #26365a;
+        --accent: #5cc3d1;
+        --accent-ink: #0e1726;
+        --signal: #f0a04b;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 3px; }
+    .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 20; }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .8rem; padding-bottom: .8rem; }
+    .brand { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+    .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; font-size: .95rem; }
+    .nav ul a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav ul a:hover, .nav ul a[aria-current="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
+
+    /* Hero */
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 7vw, 4.8rem); line-height: 1; letter-spacing: -0.025em; margin: 0 0 1rem; }
+    .role { font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 500; color: var(--accent); margin: 0 0 1.25rem; }
+    .lead { max-width: 34rem; color: var(--ink); margin: 0 0 1.75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 2px solid var(--accent); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { filter: brightness(1.1); }
+    .btn.ghost { color: var(--accent); background: transparent; }
+    .btn.ghost:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .meta { margin-top: 1.5rem; font-size: .95rem; color: var(--muted); }
+
+    .figure { margin: 0; }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .figure figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+    .curve { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .curve.train { stroke: var(--accent); }
+    .curve.val { stroke: var(--signal); }
+    .axis { stroke: var(--line); stroke-width: 1.5; }
+    .legend text { font-family: var(--body); font-size: 12px; fill: var(--muted); }
+    @media (prefers-reduced-motion: no-preference) {
+      .curve { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 2.2s ease-out .3s forwards; }
+      .curve.val { animation-delay: .6s; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+    }
+
+    /* Sections */
+    section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 3.5vw, 2.2rem); letter-spacing: -0.015em; margin: 0 0 .5rem; line-height: 1.15; }
+    .section-intro { color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+    h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; margin: 0 0 .35rem; }
+    .tags { font-size: .88rem; color: var(--muted); margin: 0 0 .75rem; }
+
+    /* Featured projects */
+    .featured { display: grid; gap: 1.5rem; }
+    .project { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 4px; padding: 1.75rem; }
+    .project p { margin: 0 0 .75rem; max-width: 46rem; }
+    .project p:last-child { margin-bottom: 0; }
+    .result { font-weight: 600; }
+
+    /* Project lanes */
+    .lane { font-family: var(--display); font-weight: 700; font-size: 1.4rem; margin: 3rem 0 .35rem; }
+    .lane:first-of-type { margin-top: 0; }
+    .lane-note { color: var(--muted); margin: 0 0 1.25rem; max-width: 40rem; }
+    .more-list { margin-top: 1.5rem; }
+
+    /* Other projects */
+    .more { margin-top: 2.5rem; }
+    .more h3 { margin-bottom: 1rem; }
+    details { border-top: 1px solid var(--line); }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 1rem 0; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; list-style: none; font-weight: 600; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); flex: none; }
+    details[open] summary::after { content: "\2212"; }
+    summary .stack { font-weight: 400; font-size: .88rem; color: var(--muted); margin-left: auto; text-align: right; }
+    details > p { margin: 0 0 1.1rem; max-width: 46rem; color: var(--ink); }
+
+    /* Timeline */
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 2rem 1rem; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 3px solid var(--accent); }
+    .timeline .when { font-size: .9rem; color: var(--muted); margin: 0 0 .15rem; }
+    .timeline h3 { margin-bottom: .1rem; }
+    .timeline .org { margin: 0 0 .5rem; color: var(--muted); }
+    .timeline p.desc { margin: 0 0 .4rem; max-width: 44rem; }
+
+    /* Education + skills */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .edu { list-style: none; padding: 0; margin: 0; }
+    .edu li { padding: .9rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; }
+    .edu li:last-child { border-bottom: 1px solid var(--line); }
+    .edu strong { font-weight: 600; }
+    .edu span { color: var(--muted); }
+    .edu .yr { font-variant-numeric: tabular-nums; }
+    dl.skills { margin: 0; }
+    dl.skills dt { font-weight: 600; margin-top: 1rem; }
+    dl.skills dt:first-child { margin-top: 0; }
+    dl.skills dd { margin: .15rem 0 0; color: var(--muted); }
+
+    /* Research */
+    .research-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+    .research-list li { padding: .9rem 0; border-top: 1px solid var(--line); max-width: 48rem; }
+    .research-list li:last-child { border-bottom: 1px solid var(--line); }
+    .small-h { font-family: var(--display); font-size: 1.1rem; font-weight: 700; margin: 0 0 .5rem; }
+    .cite { color: var(--muted); font-size: .95rem; }
+
+    /* Contact */
+    .contact p { max-width: 38rem; }
+    .contact-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: .4rem; }
+    .contact-list span { display: inline-block; min-width: 5.5rem; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 52rem) {
+      .hero { padding-top: 3rem; }
+      .hero-grid, .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .nav .wrap { flex-direction: column; align-items: flex-start; gap: .4rem; }
+      summary { flex-wrap: wrap; }
+      summary .stack { margin-left: 0; text-align: left; flex-basis: 100%; order: 3; }
+      summary::after { order: 2; margin-left: auto; }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-    <h1>Michael Adiyia</h1>
-    <div class="profile">
-      <img src="madiyia.jpeg" alt="Profile Picture">
-      <div class="contact">
-        <p>Phone: 4167324820 <span id="phone"></span></p>
-        <p>Address: Brampton <span id="address"></span></p>
-        <p>Email: michaeladiyia@gmail.com <span id="email"></span></p>
-      </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#top">Michael Adiyia</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education & skills</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Michael Adiyia</h1>
+          <p class="role">Machine learning, security and applied AI</p>
+          <p class="lead">I build and evaluate ML systems and security tools: retrieval-augmented question answering, federated intrusion detection and explainable prediction models. I recently finished an M.Sc. in Computer Science, and I came to it after more than five years of research and program evaluation.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn ghost" href="mailto:michaeladiyia@gmail.com">Email me</a>
+            <a class="btn ghost" id="resume-link" href="Michael_Adiyia_Resume.pdf">Download resume (PDF)</a>
+          </div>
+          <p class="meta">Mississauga, Ontario. Signals Officer in the Canadian Armed Forces Reserve (32 Signal Regiment).</p>
+        </div>
+
+        <figure class="figure">
+          <svg viewBox="0 0 360 240" role="img" aria-labelledby="fig-t fig-d">
+            <title id="fig-t">Training and validation loss curves converging</title>
+            <desc id="fig-d">Two curves fall over training. The validation curve starts above the training curve and ends close to it.</desc>
+            <line class="axis" x1="30" y1="20" x2="30" y2="200"/>
+            <line class="axis" x1="30" y1="200" x2="345" y2="200"/>
+            <path class="curve train" d="M30 50 C 70 130, 110 165, 160 178 S 270 190, 340 192"/>
+            <path class="curve val" d="M30 40 C 70 100, 100 130, 150 142 S 250 168, 340 186"/>
+            <g class="legend">
+              <circle cx="190" cy="40" r="5" fill="var(--accent)"/><text x="202" y="44">train</text>
+              <circle cx="190" cy="62" r="5" fill="var(--signal)"/><text x="202" y="66">validation</text>
+              <text x="30" y="220">epochs</text>
+            </g>
+          </svg>
+          <figcaption>Illustration: the train and validation gap closing, as in my dropout ablation on the QA pipeline.</figcaption>
+        </figure>
+      </div>
     </header>
 
-    <section>
+    <section id="projects" aria-labelledby="h-projects">
+      <div class="wrap">
+        <h2 id="h-projects">Projects</h2>
+        <p class="section-intro">My work falls into two lanes, machine learning and security, plus one mobile app I led. Each project lists what I built and how it measured up.</p>
 
-    <h2>Summary</h2>
-    <p>I am very passionate about technology design, innovation and tools, and how they can be used to improve processes and to address community issues. A researcher with over 5 years of experience in program evaluation, public policy, innovation, and program development.</p>
+        <h3 class="lane">Machine learning</h3>
+        <p class="lane-note">Retrieval, forecasting and explainable models, with baselines and ablations.</p>
+        <div class="featured">
+          <article class="project">
+            <h3>Retrieval-augmented QA pipeline on SQuAD v1.1</h3>
+            <p class="tags">Python, PyTorch, Hugging Face</p>
+            <p>A retriever-reader pipeline: a fine-tuned MiniLM bi-encoder finds passages and a DistilBERT reader (k=3) extracts the answer.</p>
+            <p class="result">On 1,500 held-out questions it reached EM 46.1 and F1 54.3, against EM 0.5 and F1 17.1 for a BM25 baseline.</p>
+            <p>Ablations compared LoRA with full fine-tuning, retrieval depth and dropout. Dropout of 0.2 closed the train-validation gap. BM25 was slightly ahead of the dense retriever at Recall@1, and I documented that trade-off.</p>
+          </article>
+        </div>
+        <div class="more-list">
+          <details>
+            <summary>Ensemble EV affordability forecasting <span class="stack">scikit-learn, XGBoost, Streamlit</span></summary>
+            <p>A stacking ensemble (Random Forest and XGBoost base learners, Ridge meta-learner) predicts 5-year total cost of ownership and classifies affordability against a 20% income threshold, using Kaggle EV specs and synthetic user profiles. It uses 13 engineered features with 5-fold cross-validation. The Streamlit prototype includes a subsidy what-if simulator and an equity analysis across income quartiles.</p>
+          </details>
+          <details>
+            <summary>Burnout risk model with explainability <span class="stack">XGBoost, SHAP, Streamlit</span></summary>
+            <p>An XGBoost classifier (AUC 0.966) trained on synthetic data generated with a Gaussian copula to mirror the structure of a 5,505-respondent national workplace survey. SHAP explains each prediction in an interactive dashboard.</p>
+          </details>
+          <details>
+            <summary>RNN vs. LSTM air quality forecasting <span class="stack">TensorFlow/Keras</span></summary>
+            <p>A 2-layer RNN and an LSTM compared on carbon monoxide forecasting with a 24-hour window. Test MSE was 0.533 for the RNN and 0.473 for the LSTM. I also tested a 48-hour window and documented run-to-run nondeterminism.</p>
+          </details>
+        </div>
 
-    <h2 class="dropdown-heading" onclick="toggleDropdown('skills')">Skills</h2>
-    <div class="dropdown-content" id="skills">
-      <ul>
-        <li>Programming Languages: Java, Python, MATLAB</li>
-        <li>Web Development: HTML, CSS, JavaScript, Angular</li>
-        <li>UX/UI design skills – Figma, Sketch, Adobe Creative Cloud</li>
-        <li>Data Analysis: Data cleaning, data exploration, data visualization, statistical analysis, classification</li>
-        <li>Database Management: SQL, Oracle</li>
-        <li>Software Development Lifecycle (SDLC)</li>
-        <li>Problem-solving and troubleshooting</li>
-        <li>Strong analytical and critical thinking skills</li>
-        <li>Excellent verbal and written communication skills -- Facilitation and community engagement skills.</li>
-        <li>Excellent research skills: quantitative & qualitative analysis.</li>
-        <li>Writing: technical reports and research papers.</li>
-        <li>Machine Learning: TensorFlow, scikit-learn</li>
-      </ul>
-    </div>
+        <h3 class="lane">Security and networking</h3>
+        <p class="lane-note">Intrusion detection and protocol analysis, backed by my service as a Signals Officer in the Canadian Armed Forces Reserve.</p>
+        <div class="featured">
+          <article class="project">
+            <h3>Privacy-preserving intrusion detection for IoT</h3>
+            <p class="tags">Python, PyTorch, federated learning</p>
+            <p>FedAvg across 5 simulated clients on a 100,000-record stratified sample of the CIC IoT Dataset 2023 (34 classes), using an MLP with 128 and 64 hidden units over 10 rounds.</p>
+            <p class="result">About 75% accuracy, compared with 75.4% for a centralized baseline, and no raw client data was shared.</p>
+          </article>
+          <article class="project">
+            <h3>TLS 1.2 vs. TLS 1.3 handshake performance study</h3>
+            <p class="tags">tcpdump, Wireshark, tshark</p>
+            <p>I captured and analysed live handshakes from real traffic.</p>
+            <p class="result">TLS 1.3 averaged about 1.74x faster than TLS 1.2.</p>
+            <p>The captures also showed a Hello Retry Request anomaly and a post-quantum hybrid key exchange (X25519MLKEM768).</p>
+          </article>
+        </div>
 
-    <h2 class="dropdown-heading" onclick="toggleDropdown('education')">Education</h2>
-    <div class="dropdown-content" id="education">
-      <ul>
-        <li>B.A., Hons. Information Technology, York University, Toronto, Canada (2020-2023).</li>
-        <li>Master of Rural Development, Brandon University, Brandon, Canada (2015-2017).</li>
-        <li>BSc. Development Planning, Kwame Nkrumah University of Science and Technology, Kumasi, Ghana (2011-2015).</li>
-      </ul>
-    </div>
-
-    <h2 class="dropdown-heading" onclick="toggleDropdown('professional-experiences')">Professional Experiences</h2>
-    <div class="dropdown-content" id="professional-experiences">
-      <ul>
-        <li>
-          <strong>Research Coordinator</strong> -- Centre for Employment Innovation, St. Francis Xavier University, Antigonish (June 2019 to August 2020)
-          <ul>
-            <li>Coordinated the collection, delivery, entry, verification, analysis, and reporting of data.</li>
-            <li>Performed qualitative and quantitative analyses of research data.</li>
-            <li>Interviewed study participants to gather qualitative and quantitative data.</li>
-            <li>Developed action plan for research projects, which included collaboration with government, private and non-profit organization stakeholders.</li>
-            <li>Presented at meetings, seminars, and conferences as part of the team.</li>
-            <li>Provided supervision for student research interns and other project-specific research staff.</li>
-          </ul>
-        </li>
-        <li>
-          <strong>Research Assistant/Community Outreach Coordinator</strong> -- Rural Development Institute, Brandon University (June 2016 to August 2017)
-          <ul>
-            <li>Worked with community members and other partner institutions to design and execute research projects.</li>
-            <li>Conducted literature reviews, surveys, and other research for use in scholarly publications.</li>
-            <li>Wrote reports and compiled research results for analysis.</li>
-            <li>Communicated research through webinars, conference presentations, and meetings.</li>
-            <li>Updated website and built journal website for research publication.</li>
-            <li>Organized and attended meetings with stakeholders, communities, faculty, students, and research affiliates</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-    <h2 class="dropdown-heading" onclick="toggleDropdown('it-projects')">IT Projects</h2>
-    <div class="dropdown-content" id="it-projects">
-      <ul>
-        <li>Designed and implemented a user interface for a platform to help international students navigate through university education experience in York University.</li>
-        <li>Created a single-page diet dashboard application using Angular. Various functionalities such as adding to Food items, Today’s menu list, and a chart which displays pie chart for each macro nutrient percentage for today’s food list.</li>
-        <li>Created a web page that consists of a form that accepts inputs from users to create 100 boxes based on the choice of radio buttons.</li>
-        <li>Implemented an application that gets a word through prompt and prints YES if it is a "palindrome string."</li>
-        <li>Developed a smart home controller application by leveraging software design patterns and using Java libraries and legacy codes.</li>
-        <li>Wrote a program in Java to check if the parentheses and brackets in the string are balanced. Balanced here meant: a left parenthesis/bracket always comes before a corresponding right parenthesis/bracket and thus can be closed by it; the left parentheses/brackets must be closed by the order they appear in the string (from left to right).</li>
-        <li>Created a special binary search method: binarySearch(int[] nums, int target, boolean inclusive). "nums" is a sorted int array that may contain duplicate values, e.g., [1, 3, 3, 4]; "target" is the target value for you to search for; "inclusive" is a control flag.</li>
-        <li>Implemented a single-page calendar app for browsers. The functions included: users able to add an event (date, time, description of event) to the calendar; raise an alert for upcoming events based on the offset time value for that event.</li>
-        <li>Implemented a method in Java to merge these two lists by splicing together their nodes so that we can get a sorted list that contains all elements.</li>
-      </ul>
-    </div>
-      
-    <h2 class="dropdown-heading" onclick="toggleDropdown('research-experiences')">Research Experiences</h2>
-    <div class="dropdown-content" id="research-experiences">
-      <ul>
-        <li>
-          <strong>Prepared Developmental Evaluation for Nova Scotia Works Diversity and Inclusion Program</strong> (Project research lead).
-        </li>
-        <li>
-          <strong>Conducted evaluation and project research design</strong> for Building the Future of the Trucking Industry (Trucking Human Resource Sector Council Atlantic).
-        </li>
-        <li>
-          <strong>Collected and analyzed data</strong> for Manitoba Rural Broadband Project: A Capitals Assessment in Rural Communities (Project researcher, Rural Development Institute).
-        </li>
-        <li>
-          <strong>Reviewed literature</strong> for Assessing the effects of the use of student response systems on academic performance (Research assistant, Brandon University).
-        </li>
-      </ul>
-    </div>
-
-    <h2 class="dropdown-heading" onclick="toggleDropdown('conference-presentations')">Conference Presentations</h2>
-    <div class="dropdown-content" id="conference-presentations">
-      <ul>
-        <li>
-          Adiyia, M. & Kelly, W. (2017). Manitoba Rural Broadband: A Capitals Assessment in Rural Communities. Presented at National First Nations eHealth Conference and 2nd Annual MFN ICT Summit, Winnipeg, Manitoba. [Role: researcher and presenter]
-        </li>
-        <li>
-          Adiyia, M. (2016). Assessing the Effects of Corporate Social Responsibility activities on Beneficiaries. Poster session presented at Building Vibrant Rural Futures conference, Guelph, Ontario. [Role: Researcher, Author and presenter]
-        </li>
-      </ul>
-    </div>
-
-    <h2 class="dropdown-heading" onclick="toggleDropdown('publications')">Publications</h2>
-    <div class="dropdown-content" id="publications">
-      <ul>
-        <li>
-          Adiyia, M. & Ashton, B. (2017). List of Data Bases. Brandon, MB. Rural Development Institute, Brandon University. [Role: lead author]
-        </li>
-        <li>
-          Adiyia, M. & Ashton, B. (2017). Comparative Research. Brandon, MB. Rural Development Institute, Brandon University. [Role: lead author]
-        </li>
-      </ul>
-    </div>
-
-    <h2 class="dropdown-heading" onclick="toggleDropdown('grants-contracts-scholarships')">Grants, Contracts & Scholarships</h2>
-    <div class="dropdown-content" id="grants-contracts-scholarships">
-      <ul>
-        <li>2016 to 2017 - Brandon University African Student Scholarship Award recipient</li>
-        <li>2016 to 2017 - Rural Development Institute Annual Scholarship Award recipient</li>
-      </ul>
-    </div>
-    </div>
+        <h3 class="lane">Software</h3>
+        <p class="lane-note">A cross-platform app built end to end.</p>
+        <div class="featured">
+          <article class="project">
+            <h3>WatchGuard: context-aware personal safety app (capstone)</h3>
+            <p class="tags">React Native, Expo, Twilio</p>
+            <p>I was lead developer for app state management, alert escalation, Twilio SMS integration and the final report.</p>
+            <p>The emergency flow has tiers: a grace-period countdown, then GPS location and SMS escalation. It runs on iOS and Android, and all 28 tests pass.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
+    <section id="experience" aria-labelledby="h-exp">
+      <div class="wrap">
+        <h2 id="h-exp">Experience</h2>
+        <p class="section-intro">Most recent first.</p>
+        <ol class="timeline">
+          <li>
+            <p class="when">Jul 2026 to present</p>
+            <h3>Signals Officer (Reserve)</h3>
+            <p class="org">32 Signal Regiment, Canadian Armed Forces</p>
+            <p class="desc">Completed Basic Military Qualification and serve in a reserve signals role.</p>
+          </li>
+          <li>
+            <p class="when">Sep 2025 to Jan 2026</p>
+            <h3>Graduate Research Assistant</h3>
+            <p class="org">Algoma University</p>
+            <p class="desc">Ran HCI research on AI usage patterns across age cohorts and built Python data pipelines to process multi-cohort survey data.</p>
+            <p class="desc">Delivered statistical findings and visual summaries to faculty stakeholders.</p>
+          </li>
+          <li>
+            <p class="when">Jan 2023 to present</p>
+            <h3>Technical Support Volunteer</h3>
+            <p class="org">Church of Pentecost Canada</p>
+            <p class="desc">Provide Tier 1 and 2 hardware, networking and software support. The SOPs I wrote reduced recurring incidents by 30%.</p>
+            <p class="desc">Trained 15+ non-technical staff on core systems.</p>
+          </li>
+          <li>
+            <p class="when">May 2019 to Sep 2020</p>
+            <h3>Research Coordinator</h3>
+            <p class="org">Centre for Employment Innovation, St. Francis Xavier University</p>
+            <p class="desc">Led a developmental evaluation of a government-funded program, designed an evaluation framework for a VR training program and supervised student research interns.</p>
+          </li>
+          <li>
+            <p class="when">Oct 2015 to Aug 2017</p>
+            <h3>Research Assistant</h3>
+            <p class="org">Rural Development Institute, Brandon University</p>
+            <p class="desc">Collected interview data and supported digital documentation systems, which streamlined reporting workflows by 15%.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="h-edu">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="h-edu">Education</h2>
+          <ul class="edu">
+            <li><strong>M.Sc., Computer Science</strong><span class="yr">2026</span><span>Algoma University, Mississauga</span></li>
+            <li><strong>B.A. (Hons.), Information Technology</strong><span class="yr">2024</span><span>York University, Toronto</span></li>
+            <li><strong>M.A., Rural Development</strong><span class="yr">2017</span><span>Brandon University, Manitoba</span></li>
+            <li><strong>B.Sc. (Hons.), Development Planning</strong><span class="yr">2015</span><span>KNUST, Kumasi, Ghana</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Skills</h2>
+          <dl class="skills">
+            <dt>Languages</dt>
+            <dd>Python, SQL, Java</dd>
+            <dt>ML and deep learning</dt>
+            <dd>PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, Hugging Face Transformers, LoRA fine-tuning, retrieval and RAG, SHAP, federated learning (FedAvg)</dd>
+            <dt>Data and tools</dt>
+            <dd>pandas, NumPy, Jupyter, Streamlit, Plotly, Git and GitHub, Wireshark, tcpdump</dd>
+            <dt>Mobile and APIs</dt>
+            <dd>React Native (Expo), Twilio API</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="h-res">
+      <div class="wrap">
+        <h2 id="h-res">Earlier research</h2>
+        <p class="section-intro">Before computer science I worked in program evaluation and rural development research. That work taught me how to design a study, collect data carefully and report it to people who will act on it.</p>
+
+        <h3 class="small-h">Projects</h3>
+        <ul class="research-list">
+          <li>Project research lead, developmental evaluation for the Nova Scotia Works Diversity and Inclusion Program.</li>
+          <li>Evaluation and research design for Building the Future of the Trucking Industry (Trucking Human Resource Sector Council Atlantic).</li>
+          <li>Data collection and analysis for the Manitoba Rural Broadband Project: A Capitals Assessment in Rural Communities (Rural Development Institute).</li>
+          <li>Literature review on the effects of student response systems on academic performance (Brandon University).</li>
+        </ul>
+
+        <h3 class="small-h">Presentations and publications</h3>
+        <ul class="research-list cite">
+          <li>Adiyia, M. & Kelly, W. (2017). Manitoba Rural Broadband: A Capitals Assessment in Rural Communities. National First Nations eHealth Conference and 2nd Annual MFN ICT Summit, Winnipeg, Manitoba.</li>
+          <li>Adiyia, M. (2016). Assessing the Effects of Corporate Social Responsibility Activities on Beneficiaries. Poster, Building Vibrant Rural Futures conference, Guelph, Ontario.</li>
+          <li>Adiyia, M. & Ashton, B. (2017). List of Data Bases. Rural Development Institute, Brandon University. Lead author.</li>
+          <li>Adiyia, M. & Ashton, B. (2017). Comparative Research. Rural Development Institute, Brandon University. Lead author.</li>
+        </ul>
+
+        <h3 class="small-h">Awards</h3>
+        <ul class="research-list cite">
+          <li>2016 to 2017: Brandon University African Student Scholarship Award.</li>
+          <li>2016 to 2017: Rural Development Institute Annual Scholarship Award.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <h2 id="h-contact">Get in touch</h2>
+        <p>I am looking for roles in machine learning, data science and applied AI. Email is the fastest way to reach me.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:michaeladiyia@gmail.com">michaeladiyia@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+14167324820">416-732-4820</a></li>
+          <li><span>Location</span>Mississauga, Ontario</li>
+          <li id="li-github" hidden><span>GitHub</span><a id="github-link" href="#" rel="noopener">GitHub profile</a></li>
+          <li id="li-linkedin" hidden><span>LinkedIn</span><a id="linkedin-link" href="#" rel="noopener">LinkedIn profile</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>Follow me on social media:</p>
-    <div class="social-icons">
-      <a href="https://www.facebook.com/your-profile-link" target="_blank"><i class="fab fa-facebook-square"></i></a>
-      <a href="https://www.instagram.com/your-profile-link" target="_blank"><i class="fab fa-instagram-square"></i></a>
-    </div>
-    <p>Copyright &copy; 2023 Michael Adiyia. All rights reserved.</p>
+    <div class="wrap">&copy; <span id="year">2026</span> Michael Adiyia</div>
   </footer>
+
+  <script>
+    // Add your profile URLs here. Links stay hidden until you fill them in.
+    var LINKS = {
+      github: "",    // e.g. "https://github.com/your-username"
+      linkedin: ""   // e.g. "https://www.linkedin.com/in/your-name"
+    };
+
+    ["github", "linkedin"].forEach(function (key) {
+      if (LINKS[key]) {
+        document.getElementById(key + "-link").href = LINKS[key];
+        document.getElementById("li-" + key).hidden = false;
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mark the nav link for the section in view
+    var links = document.querySelectorAll(".nav ul a");
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && map[e.target.id]) {
+            links.forEach(function (a) { a.removeAttribute("aria-current"); });
+            map[e.target.id].setAttribute("aria-current", "true");
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    }
+  </script>
 </body>
 </html>
